@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: makina
+      POSTGRES_USER: makina
+      POSTGRES_PASSWORD: makina-secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://makina:makina-secret@db:5432/makina
+      JWT_SECRET: change-this-in-production
+      SUPER_ADMIN_EMAIL: admin@makina.co.ke
+      SUPER_ADMIN_PASSWORD: Makina2026!
+      APP_URL: http://localhost:3000
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
